@@ -2,6 +2,8 @@
 
 A "higher or lower" guessing game about food. Two foods, one question. Five levels of ten rounds, three lives per level, then an endless mode that stops at the first miss.
 
+**Play it: https://alirezaababaei.github.io/which-has-more-calories/**
+
 Plain HTML, CSS and JavaScript. No build step, no dependencies, no account. Progress is saved in the browser.
 
 ## Run it
