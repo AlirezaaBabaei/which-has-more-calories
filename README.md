@@ -15,7 +15,7 @@ Any static host works: upload the folder as it is.
 
 ## Where things are
 
-- `js/foods.js`: the 36 foods, their weights, recipes and calories
+- `js/foods.js`: the 100 foods, their weights, recipes and calories
 - `js/game.js`: levels, pairs, lives and streaks, with no screen code
 - `js/main.js`: the screens and controls
 - `js/store.js`, `js/sound.js`: saved progress and sounds
