@@ -66,3 +66,30 @@ test('a round can be answered only once', () => {
   assert.equal(run.answer(1), null);
   assert.equal(run.results.length, 1);
 });
+
+test('one level never shows the same food twice', () => {
+  for (let level = 1; level <= LEVELS.length; level++) {
+    for (let n = 0; n < 50; n++) {
+      const run = new Run(FOODS, { level });
+      const shown = [];
+      do { shown.push(...run.pair.map((f) => f.id)); run.answer(best(run)); } while (run.next());
+      assert.equal(new Set(shown).size, shown.length, `level ${level}`);
+    }
+  }
+});
+
+test('endless mode gets harder after every four right answers', () => {
+  const run = new Run(FOODS, { endless: true });
+  const levels = [];
+  for (let i = 0; i < 20; i++) { levels.push(run.difficulty); run.answer(best(run)); run.next(); }
+  assert.deepEqual(levels, [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5]);
+});
+
+test('a miss resets the streak but keeps the longest one', () => {
+  const run = new Run(FOODS);
+  for (const right of [true, true, false, true]) { run.answer(right ? best(run) : 1 - best(run)); run.next(); }
+  assert.equal(run.streak, 1);
+  assert.equal(run.longest, 2);
+  assert.equal(run.lives, LIVES - 1);
+  assert.equal(run.right, 3);
+});
